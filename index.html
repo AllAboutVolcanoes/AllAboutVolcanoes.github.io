@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All About Volcanoes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #d9534f;
+            --secondary: #5bc0de;
+            --dark: #333;
+            --light: #f8f9fa;
+            --shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        body {
+            line-height: 1.7;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+
+        /* Header & Hero Section */
+        .hero {
+            position: relative;
+            height: 60vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(0,0,0,0.8);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-style: italic;
+            text-shadow: 0 0 5px rgba(0,0,0,0.8);
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--dark);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--primary);
+        }
+
+        /* Container & Sections */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            background-color: white;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        section h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid var(--light);
+            font-size: 1.8rem;
+        }
+
+        section h3 {
+            color: var(--secondary);
+            margin: 1.2rem 0 0.6rem;
+            font-size: 1.3rem;
+        }
+
+        /* Images */
+        .section-img {
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            box-shadow: var(--shadow);
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .img-caption {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        /* Famous Volcanoes Grid */
+        .volcano-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .volcano-card {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 12px;
+            background-color: var(--light);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .volcano-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .volcano-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        /* Safety Guidelines */
+        .safety-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .safety-card {
+            padding: 1.5rem;
+            border-radius: 12px;
+            color: white;
+        }
+
+        .safety-card h3 {
+            color: white;
+            margin-top: 0;
+            text-align: center;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid white;
+            padding-bottom: 0.5rem;
+        }
+
+        .before { background-color: #5bc0de; }
+        .during { background-color: #f0ad4e; }
+        .after { background-color: #5cb85c; }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <img src="/img/Volcano1.jpg" 
+             alt="Erupting volcano with ash cloud and lava" class="hero-img">
+        <div class="hero-content">
+            <h1>ALL ABOUT VOLCANOES</h1>
+            <p>Exploring Earth's Fiery Giants – From Formation to Safety</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#what-are">What Are Volcanoes?</a></li>
+            <li><a href="#parts">Parts of a Volcano</a></li>
+            <li><a href="#formation">How They Form</a></li>
+            <li><a href="#types">Volcano Types</a></li>
+            <li><a href="#famous">Famous Volcanoes</a></li>
+            <li><a href="#safety">Eruption Safety</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container">
+        <!-- What Are Volcanoes Section -->
+        <section id="what-are">
+            <h2>What Are Volcanoes?</h2>
+            <img src="/img/118e67364eb78f205658fd4ff2643dbc.jpg" 
+                 alt="Diagram showing volcano distribution and Earth's interior" class="section-img">
+            <p class="img-caption">Global volcano distribution and cross-section of Earth's layers</p>
+            
+            <p>A volcano is an opening or rupture in Earth's crust that allows molten rock (magma), hot gases, ash, and rock fragments to escape from beneath the surface. These geological features are closely linked to tectonic plate activity and play a vital role in shaping our planet's landscape, atmosphere, and ecosystems.</p>
+            
+            <p>Volcanic activity has been a key process in Earth's history – it helped form our continents, oceans, and even our atmosphere by releasing gases that contributed to the development of life.</p>
+        </section>
+
+        <!-- Parts of a Volcano Section -->
+        <section id="parts">
+            <h2>Parts of a Volcano</h2>
+            <img src="/img/d3bda434bd5cc327ee59cb3454c44cbd.jpg" 
+                 alt="Labeled cross-section diagram of a volcano" class="section-img">
+            <p class="img-caption">Anatomical diagram showing key parts of a volcano</p>
+            
+            <ul>
+                <li><strong>Magma Chamber</strong> – Underground reservoir of molten rock beneath the volcano</li>
+                <li><strong>Conduit</strong> – Channel that carries magma from the chamber to the surface</li>
+                <li><strong>Vent</strong> – Opening at the Earth's surface where magma exits</li>
+                <li><strong>Crater</strong> – Bowl-shaped depression at the top of the volcano</li>
+                <li><strong>Caldera</strong> – Large basin formed when a volcano collapses after massive eruptions</li>
+                <li><strong>Lava Flow</strong> – Molten rock that reaches the Earth's surface</li>
+                <li><strong>Ash Cloud</strong> – Fine rock particles and gases ejected during eruptions</li>
+            </ul>
+        </section>
+
+        <!-- How Volcanoes Form Section -->
+        <section id="formation">
+            <h2>How Volcanoes Form</h2>
+            <img src="/img/b01736e04ba295473555e6942e746b9b.jpg" 
+                 alt="Tectonic plate boundaries map showing volcano formation areas" class="section-img">
+            <p class="img-caption">Tectonic plate boundaries – the primary locations where volcanoes form</p>
+            
+            <p>Volcanoes form due to movement and interactions between Earth's tectonic plates. There are three main ways volcanoes develop:</p>
+            
+            <h3>1. Convergent Plate Boundaries</h3>
+            <p>When one tectonic plate slides under another (subduction zone), the descending plate melts due to high pressure and temperature. This molten rock rises to form volcanoes – most of the world's active volcanoes are along these boundaries (like the Pacific Ring of Fire).</p>
+            
+            <h3>2. Divergent Plate Boundaries</h3>
+            <p>When plates pull apart, magma from the mantle rises to fill the gap, creating underwater ridges or rift volcanoes (e.g., Mid-Atlantic Ridge).</p>
+            
+            <h3>3. Hot Spots</h3>
+            <p>Magma plumes rise from deep within the mantle, creating volcanoes far from plate boundaries. As tectonic plates move over hot spots, chains of volcanoes form (e.g., Hawaiian Islands).</p>
+        </section>
+
+        <!-- Types of Volcanoes Section -->
+        <section id="types">
+            <h2>Types of Volcanoes</h2>
+            <img src="/img/03837d27127dd7513c5dff51d0087de6.jpg" 
+                 alt="Comparison of different volcano types" class="section-img">
+            <p class="img-caption">Visual comparison of major volcano types</p>
+            
+            <h3>1. Stratovolcano (Composite Volcano)</h3>
+            <p>Steep, conical volcanoes made of alternating layers of lava flows, volcanic ash, and debris. They produce violent explosive eruptions. Examples: Mount Mayon, Mount Fuji, Mount Vesuvius.</p>
+            
+            <h3>2. Shield Volcano</h3>
+            <p>Broad, gently sloping volcanoes formed by fluid lava flows. They have relatively mild eruptions. Examples: Mauna Loa (Hawaii), Mount Etna (Italy).</p>
+            
+            <h3>3. Cinder Cone Volcano</h3>
+            <p>Small, steep-sided cones made of loose volcanic cinders and ash. They form from short, explosive eruptions. Example: Parícutin (Mexico).</p>
+            
+            <h3>4. Lava Dome</h3>
+            <p>Dome-shaped mounds formed by thick, slow-moving lava that piles up around the vent. They can collapse to trigger explosive eruptions. Example: Mount St. Helens' dome.</p>
+        </section>
+
+        <!-- Famous Volcanoes Section -->
+        <section id="famous">
+            <h2>Famous Volcanoes Around the World</h2>
+            <div class="volcano-grid">
+                <div class="volcano-card">
+                    <img src="/img/96ee0c7260a3a6b9d0965c25d1ed82a6.jpg" 
+                         alt="Mount Mayon with perfect cone shape">
+                    <h3>Mount Mayon</h3>
+                    <p><em>Philippines</em></p>
+                    <p>Known for its near-perfect conical shape. One of the most active volcanoes in the Philippines.</p>
+                </div>
+
+                <div class="volcano-card">
+                    <img src="/img/4354645216ab06fb36fe7bf162636169.jpg" 
+                         alt="Mount Vesuvius overlooking Naples">
+                    <h3>Mount Vesuvius</h3>
+                    <p><em>Italy</em></p>
+                    <p>Famous for destroying Pompeii in 79 CE. The only active volcano on mainland Europe.</p>
+                </div>
+
+                <div class="volcano-card">
+                    <img src="/img/b33cb9784a76ce14bb1dc1704b436858.jpg" 
+                         alt="Krakatoa eruption illustration">
+                    <h3>Krakatoa</h3>
+                    <p><em>Indonesia</em></p>
+                    <p>Its 1883 eruption was one of the loudest sounds in recorded history, heard over 3,000 miles away.</p>
+                </div>
+
+                <div class="volcano-card">
+                    <img src="/img/2f6f014ff2a2e7950f09528e1db42903.jpg" 
+                         alt="Eyjafjallajökull volcano with ash cloud">
+                    <h3>Eyjafjallajökull</h3>
+                    <p><em>Iceland</em></p>
+                    <p>Its 2010 eruption disrupted global air travel for weeks, affecting millions of passengers.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Volcanic Eruption Safety Section -->
+        <section id="safety">
+            <h2>What to Do Before, During, and After a Volcanic Eruption</h2>
+            <img src="/img/7b39feed8f4a513bfc29e22c25ec810b.jpg" 
+                 alt="Volcanic eruption with ash cloud" class="section-img">
+            <p class="img-caption">Being prepared can save lives during a volcanic emergency</p>
+            
+            <div class="safety-st
